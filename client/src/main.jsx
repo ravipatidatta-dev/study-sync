@@ -4,9 +4,10 @@ import { io } from 'socket.io-client';
 import { Home, Users, BookOpen, GraduationCap, Settings, Search, Bell, Plus, ArrowUpRight, Clock3, Flame, CalendarDays, ChevronRight, Video, Send, Pencil, Eraser, Trash2, CheckCircle2, Star, X, Menu, Sparkles, PanelLeftClose } from 'lucide-react';
 import './style.css';
 
-const API = `${import.meta.env.VITE_API_URL || 'http://localhost:4000/api'}`;
-const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:4000';
-const socket = io(SOCKET_URL, { autoConnect: false });
+const configuredHost = import.meta.env.VITE_API_HOST || '';
+const API_ORIGIN = configuredHost ? (configuredHost.startsWith('http') ? configuredHost : `https://${configuredHost}`) : 'http://localhost:4000';
+const API = `${API_ORIGIN}/api`;
+const socket = io(API_ORIGIN, { autoConnect: false });
 const initialGroups = [
  { id:'g1',name:'Calculus 101',subject:'Mathematics',members:8,progress:72,nextSession:'Today · 6:00 PM' },
  { id:'g2',name:'Product Thinkers',subject:'Product Management',members:12,progress:48,nextSession:'Tomorrow · 5:30 PM' },
