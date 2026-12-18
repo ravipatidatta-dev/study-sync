@@ -2,6 +2,12 @@
 
 A collaborative study workspace for students: study groups, shared rooms, live chat, synced whiteboards, quick quizzes, and tutor booking.
 
+## Live demo
+
+**[Open StudySync](https://studysync-client-s4yg.onrender.com)**
+
+Backend health check: https://studysync-api-s4yg.onrender.com/api/health
+
 ## Features
 - Responsive React dashboard with groups, study-room workspace, quiz builder, and tutor marketplace.
 - Express API with demo data, group membership checks, quiz endpoints, and conflict-safe tutor booking.
