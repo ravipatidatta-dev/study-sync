@@ -4,8 +4,9 @@ import { io } from 'socket.io-client';
 import { Home, Users, BookOpen, GraduationCap, Settings, Search, Bell, Plus, ArrowUpRight, Clock3, Flame, CalendarDays, ChevronRight, Video, Send, Pencil, Eraser, Trash2, CheckCircle2, Star, X, Menu, Sparkles, PanelLeftClose } from 'lucide-react';
 import './style.css';
 
-const API = 'http://localhost:4000/api';
-const socket = io('http://localhost:4000', { autoConnect: false });
+const API = `${import.meta.env.VITE_API_URL || 'http://localhost:4000/api'}`;
+const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:4000';
+const socket = io(SOCKET_URL, { autoConnect: false });
 const initialGroups = [
  { id:'g1',name:'Calculus 101',subject:'Mathematics',members:8,progress:72,nextSession:'Today · 6:00 PM' },
  { id:'g2',name:'Product Thinkers',subject:'Product Management',members:12,progress:48,nextSession:'Tomorrow · 5:30 PM' },
